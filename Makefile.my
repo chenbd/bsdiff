@@ -61,6 +61,7 @@ LOCAL_SRC_FILES := $(bspatch_src_files)
 LOCAL_C_INCLUDES:= \
     $(LOCAL_PATH) \
     $(LOCAL_PATH)/include \
+    $(ROOT_DIR)/external/bzip2 \
 
 LOCAL_CFLAGS := $(bsdiff_common_cflags)
 LOCAL_CFLAGS += -DMODULE_VERSION=\"$(MODULE_VERSION)\"
@@ -69,7 +70,8 @@ LOCAL_CFLAGS += -DLOG_TAG=\"bspatch\"
 
 CXX_EXT := cc
 
-LOCAL_LIBNAMES += bz2
+LOCAL_LIBNAMES += libbz
+LOCAL_LIBDIRS += $(ROOT_DIR)/external/bzip2
 
 #######################################################
 
