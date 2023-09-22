@@ -66,7 +66,7 @@ LOCAL_C_INCLUDES:= \
 LOCAL_CFLAGS := $(bsdiff_common_cflags)
 LOCAL_CFLAGS += -DMODULE_VERSION=\"$(MODULE_VERSION)\"
 LOCAL_CFLAGS += -DLOG_TAG=\"bspatch\"
-#LOCAL_CFLAGS += -fvisibility=hidden
+LOCAL_CFLAGS += -fvisibility=hidden
 
 CXX_EXT := cc
 
