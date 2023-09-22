@@ -1,0 +1,61 @@
+# Copyright 2013 MXNavi, All Rights Reserved
+### Standard Makefile template
+### Copyright (C) Matthew Peddie <peddie@alum.mit.edu>
+###
+### This file is hereby placed in the public domain, or, if your legal
+### system doesn't recognize this concept, you may consider it
+### licensed under the WTFPL version 2.0 or any BSD license you
+### choose.
+###
+### This file should be all you need to configure a basic project;
+### obviously for more complex projects, you'll need to edit the other
+### files as well.  It supports only one project at a time.  Type
+### ``make help'' for usage help.
+
+### sudo apt install libbz2-dev
+### sudo apt install libdivsufsort-dev
+
+# What's the executable/library called?
+PROJ = bsdiff
+
+LOCAL_PATH:= $(shell pwd)
+
+MODULE_VERSION := $(shell git describe --tags --dirty)
+ifeq ($(MODULE_VERSION),)
+    MODULE_VERSION:= dev-$(shell git rev-parse --short HEAD)
+endif
+
+####################################################
+
+# Common project flags.
+bsdiff_common_cflags := \
+    -D_FILE_OFFSET_BITS=64 \
+    -Wall \
+    -Werror \
+    -Wextra \
+    -Wno-unused-parameter
+
+bsdiff_src_files := \
+    bsdiff.cc \
+    bsdiff_main.cc \
+
+LOCAL_SRC_FILES := $(bsdiff_src_files)
+
+LOCAL_C_INCLUDES:= \
+    $(LOCAL_PATH) \
+    $(LOCAL_PATH)/include \
+    $(ROOT_DIR)/external/bzip2 \
+
+LOCAL_CFLAGS := $(bsdiff_common_cflags)
+LOCAL_CFLAGS += -DMODULE_VERSION=\"$(MODULE_VERSION)\"
+LOCAL_CFLAGS += -DLOG_TAG=\"bsdiff\"
+#LOCAL_CFLAGS += -fvisibility=hidden
+
+CXX_EXT := cc
+
+LOCAL_LIBNAMES += libbz divsufsort divsufsort64
+LOCAL_LIBDIRS += $(ROOT_DIR)/external/bzip2
+
+#######################################################
+
+include $(ROOT_DIR)/build/makefile-$(TARGET_PLATFORM)-$(TARGET_ARCH).mk
