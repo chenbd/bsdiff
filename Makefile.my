@@ -31,7 +31,6 @@ endif
 bsdiff_common_cflags := \
     -D_FILE_OFFSET_BITS=64 \
     -Wall \
-    -Werror \
     -Wextra \
     -Wno-unused-parameter
 
